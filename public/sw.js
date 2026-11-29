@@ -1,7 +1,7 @@
 // Offline support: the app shell is cached, so the screen opens without internet.
 // Answers need the local server; on a phone build the medicine list and dose
 // log would be cached on the device as well.
-const CACHE = 'dawai-bolo-v2';
+const CACHE = 'dawai-bolo-v3';
 const SHELL = ['/', '/index.html', '/css/style.css', '/js/app.js', '/js/voice.js', '/js/camera.js', '/icons/icon.svg', '/manifest.json'];
 
 self.addEventListener('install', (e) => {

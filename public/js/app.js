@@ -84,6 +84,7 @@
 
   async function listenOnce({ quiet = false } = {}) {
     if (state.busy) return;
+    if (window.__demoMode) { setStatus('Listening… speak now', 'listening'); return; } // recording mode: speech comes from __dawai.say
     if (!Voice.supported.listen) {
       setStatus('Voice input needs Chrome. You can type below.', '');
       $('typeInput').focus();
@@ -211,6 +212,7 @@
       box.appendChild(b);
     });
     box.hidden = false;
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   // ------------------------------------------------------------ emergency
@@ -238,6 +240,7 @@
     clearInterval(state.emergencyTimer);
     $('emergency').hidden = false;
     $('emCall').hidden = false;
+    $('emCount').parentElement.textContent = `Calling ${profile().helper.name} now. 108 is ready too.`;
     $('emHelper').href = `tel:${(call && call.helper) || ''}`;
     $('emHelper').textContent = `Call ${profile().helper.name}`;
   }
@@ -376,6 +379,29 @@
     setInterval(pollReminders, 60000);
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
+
+
+  // Demo hook, used to record the demo video in a browser without a microphone:
+  // shows the same listening screen, types the words out as speech would, then sends.
+  window.__dawai = {
+    async say(text, ms = 1800) {
+      setStatus('Listening… speak now', 'listening');
+      $('heard').textContent = '';
+      const words = text.split(' ');
+      for (let i = 1; i <= words.length; i++) {
+        $('heard').textContent = `“${words.slice(0, i).join(' ')}”`;
+        await new Promise((r) => setTimeout(r, ms / words.length));
+      }
+      await send(text, 0.93);
+    },
+    async scan(body) {
+      closeCamera();
+      $('heard').textContent = '';
+      const r = await api('/api/scan', { profileId: profile().id, lang: lang(), ...body });
+      await respond(r);
+    },
+    selectProfile: (id) => selectProfile(id, { silent: true })
+  };
 
   init().catch((e) => {
     console.error(e);

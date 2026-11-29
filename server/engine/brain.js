@@ -199,7 +199,9 @@ function handleScan({ profileId, ocrText, colour, stripId, attempt = 1, langHint
       const med = strip.medicineId && store.medicine(strip.medicineId);
       return med ? medName(med, ctx.lang) : strip.brand;
     };
-    return reply(ctx, 'unsure', { a: label(a), b: label(b) }, {
+    // Two brands of the same medicine: name the brands so the choice is clear.
+    const same = label(a) === label(b);
+    return reply(ctx, 'unsure', { a: same ? `${label(a)} (${a.brand})` : label(a), b: same ? `${label(b)} (${b.brand})` : label(b) }, {
       action: 'showChoices',
       choices: [a, b].map((st) => ({ stripId: st.id, label: label(st), brand: st.brand, color: st.color, img: `/strips/${st.id}.svg` }))
     });

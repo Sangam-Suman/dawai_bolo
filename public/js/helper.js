@@ -36,7 +36,7 @@
     ].join(' ');
 
     $('alerts').innerHTML = data.alerts.length
-      ? data.alerts.map((a) => `<div class="alert ${a.kind}"><strong>${esc(a.kind.toUpperCase())}</strong> · to ${esc(a.to)}: ${esc(a.message)}<time>${when(a.at)}</time></div>`).join('')
+      ? data.alerts.map((a) => `<div class="alert kind-${a.kind}"><strong>${esc(a.kind.toUpperCase())}</strong> · to ${esc(a.to)}: ${esc(a.message)}<time>${when(a.at)}</time></div>`).join('')
       : '<p class="muted">No alerts yet.</p>';
 
     if (!$('addProfile').options.length) $('addProfile').innerHTML = data.profiles.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
@@ -127,7 +127,7 @@
     load();
   });
 
-  function alertBox(msg) { $('alerts').insertAdjacentHTML('afterbegin', `<div class="alert emergency">${esc(msg)}</div>`); }
+  function alertBox(msg) { $('alerts').insertAdjacentHTML('afterbegin', `<div class="alert kind-emergency">${esc(msg)}</div>`); }
 
   load();
   setInterval(load, 15000);

@@ -103,14 +103,28 @@ function identify(db, scan) {
   };
 }
 
+// Words that appear in almost every medicine name ("tablet", "goli", "மாத்திரை")
+// must not decide which medicine was meant.
+const GENERIC_WORDS = new Set(['goli', 'golee', 'gol', 'tablet', 'tablets', 'maathirai', 'mathirai', 'மாத்திரை', 'davai', 'dawai',
+  'davaee', 'medicine', 'syrup', 'drops', 'ki', 'ka', 'kee', 'kaa', 'vali', 'wali', 'vaali', 'vaalee', 'mg', 'mcg', 'yah', 'yeh', 'hai', 'abhi', 'leni',
+  'lenee', 'abhee', 'kaun', 'kaunsi', 'si', 'see', 'is', 'this', 'which', 'what', 'idhu', 'இது', 'என்ன', 'enna', 'मருந்து', 'மருந்து']);
+
+function distinctive(text) {
+  return normalize(text).split(' ').filter((w) => w && !GENERIC_WORDS.has(w)).join(' ');
+}
+
 // Spoken name -> one of this person's medicines (their own words first).
 function matchSpokenMedicine(db, profileId, utterance) {
+  const said = distinctive(utterance);
+  if (!said) return null;
   let best = null;
   for (const med of db.medicines.filter((m) => m.profileId === profileId)) {
     const names = [...med.aliases, med.generic, ...Object.values(med.label)];
     for (const strip of db.strips.filter((s) => s.medicineId === med.id)) names.push(strip.brand);
     for (const name of names) {
-      const s = containsFuzzy(utterance, name);
+      const key = distinctive(name);
+      if (!key) continue;
+      const s = containsFuzzy(said, key);
       if (!best || s > best.score) best = { med, score: s, name };
     }
   }

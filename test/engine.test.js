@@ -122,3 +122,11 @@ test('low-confidence speech is never guessed', () => {
   const r = brain.handleUtterance({ profileId: 'kamla', text: 'kuch', confidence: 0.2 });
   assert.strictEqual(r.key, 'notHeard');
 });
+
+test('a general question is not mistaken for a medicine name', () => {
+  setClock('07:00');
+  const r = brain.handleUtterance({ profileId: 'arjun', text: 'இது என்ன மாத்திரை?' });
+  assert.strictEqual(r.action, 'openCamera');
+  const h = brain.handleUtterance({ profileId: 'kamla', text: 'यह कौन सी दवाई है? अभी लेनी है?' });
+  assert.strictEqual(h.action, 'openCamera');
+});
