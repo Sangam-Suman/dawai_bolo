@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dawai Bolo · Helper dashboard</title>
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="/icons/icon.svg" alt="" width="32" height="32">
+      <div>
+        <strong>Dawai Bolo · Helper</strong>
+        <span class="sub">For family, chemist or ASHA worker</span>
+      </div>
+    </div>
+    <nav class="top-actions">
+      <a class="chip" href="/">Back to voice screen</a>
+    </nav>
+  </header>
+
+  <div class="dash">
+    <h1>Helper dashboard</h1>
+    <p class="lead">Set up medicines once, see doses and alerts. The person using the voice screen decides what you can see.</p>
+
+    <section class="card">
+      <h2>Demo controls</h2>
+      <div class="controls">
+        <span id="clockNow" class="muted"></span>
+        <button data-time="08:00">Morning 08:00</button>
+        <button data-time="13:30">Afternoon 13:30</button>
+        <button data-time="20:30">Night 20:30</button>
+        <input id="clockInput" type="time" aria-label="Custom time">
+        <button id="clockSet">Set time</button>
+        <button id="clockReal">Use real time</button>
+        <button id="resetDemo">Reset demo data</button>
+      </div>
+      <p id="integrations" class="muted"></p>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Alerts <small class="muted">(WhatsApp in production, shown here in the prototype)</small></h2>
+        <div id="alerts"></div>
+      </section>
+      <section class="card">
+        <h2>Add a medicine</h2>
+        <form id="addForm" class="form-grid">
+          <label>Person<select name="profileId" id="addProfile"></select></label>
+          <label>Brand on strip<input name="brand" required placeholder="e.g. Amlocare 5"></label>
+          <label>Generic name<input name="generic" required placeholder="e.g. Amlodipine 5 mg"></label>
+          <label>Their own words (comma separated)<input name="aliases" placeholder="bp wali goli, बीपी वाली गोली"></label>
+          <label>Dose<input name="dose" placeholder="एक गोली"></label>
+          <label>Form<select name="form"><option>tablet</option><option>syrup</option><option>drops</option><option>inhaler</option><option>insulin</option><option>loose tablet</option></select></label>
+          <label>When<select name="slots" multiple size="3"><option value="morning" selected>Morning</option><option value="afternoon">Afternoon</option><option value="night">Night</option></select></label>
+          <label>Food<select name="food"><option value="after">After food</option><option value="before">Before food</option><option value="empty">Empty stomach</option><option value="any">Any time</option></select></label>
+          <label>Expiry<input name="expiry" type="date"></label>
+          <label>Stock (doses)<input name="stock" type="number" value="30" min="0"></label>
+          <label>Strip colour<input name="color" type="color" value="#8fb8e6"></label>
+          <label>Photo of strip (reads text)<input id="setupPhoto" type="file" accept="image/*"></label>
+          <button class="big" style="grid-column: 1 / -1">Save medicine</button>
+        </form>
+        <p class="muted">Handwritten prescriptions: always check each field by hand before saving.</p>
+      </section>
+    </div>
+
+    <div id="people"></div>
+  </div>
+
+  <script src="/js/camera.js"></script>
+  <script src="/js/helper.js"></script>
+</body>
+</html>

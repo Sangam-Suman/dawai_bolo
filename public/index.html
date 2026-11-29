@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a5f">
+  <title>Dawai Bolo · दवाई बोलो</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="/icons/icon.svg" alt="" width="32" height="32">
+      <div>
+        <strong>Dawai Bolo</strong>
+        <span class="sub">दवाई बोलो · Ask about your medicine</span>
+      </div>
+    </div>
+    <nav class="top-actions">
+      <select id="langSelect" aria-label="Language">
+        <option value="auto">Language: auto</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ta">தமிழ்</option>
+        <option value="en">English</option>
+      </select>
+      <button id="hearingBtn" class="chip" aria-pressed="false" title="Louder, slower voice, bigger text, vibration">Hearing mode</button>
+      <a class="chip" href="/helper">Helper dashboard</a>
+    </nav>
+  </header>
+
+  <section class="profiles" id="profiles" aria-label="Who is using the phone"></section>
+
+  <main>
+    <!-- The whole panel is one big button: tap anywhere to talk. -->
+    <button id="talk" class="talk" aria-live="polite">
+      <span class="mic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="64" height="64"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+      </span>
+      <span id="status" class="status">Tap anywhere to talk</span>
+      <span id="heard" class="heard"></span>
+      <span id="caption" class="caption"></span>
+    </button>
+
+    <div id="warning" class="warning" hidden></div>
+
+    <!-- Camera: opens when the person asks "which medicine is this?" -->
+    <section id="cameraPanel" class="panel" hidden>
+      <div class="camera-wrap">
+        <video id="video" playsinline muted></video>
+        <div class="frame" aria-hidden="true"></div>
+        <div id="camStatus" class="cam-status">Hold the strip inside the box</div>
+      </div>
+      <div class="row">
+        <button id="captureBtn" class="big">Read strip now</button>
+        <label class="big secondary file">Upload photo<input id="photoInput" type="file" accept="image/*" capture="environment"></label>
+        <button id="closeCam" class="big secondary">Close</button>
+      </div>
+      <details open>
+        <summary>No camera? Tap a strip to show it (demo strips the helper photographed at setup)</summary>
+        <div id="tray" class="tray"></div>
+      </details>
+    </section>
+
+    <!-- "This one or that one?" when we are not sure. -->
+    <section id="choices" class="panel choices" hidden></section>
+
+    <form id="typeForm" class="type-form" autocomplete="off">
+      <input id="typeInput" placeholder="No microphone? Type what you would say, e.g. ले ली" aria-label="Type instead of speaking">
+      <button class="secondary">Send</button>
+    </form>
+
+    <details class="try">
+      <summary>Try saying…</summary>
+      <div id="phrases" class="phrases"></div>
+    </details>
+
+    <p class="config" id="config"></p>
+  </main>
+
+  <!-- Emergency: confirm once, then call automatically after 10 seconds. -->
+  <div id="emergency" class="emergency" hidden role="alertdialog" aria-labelledby="emTitle">
+    <div class="em-box">
+      <h2 id="emTitle">Do you need help? / मदद चाहिए?</h2>
+      <p>Calling your helper in <strong id="emCount">10</strong> seconds</p>
+      <div class="row">
+        <button id="emYes" class="big danger">Yes, call now</button>
+        <button id="emNo" class="big secondary">No, I am fine</button>
+      </div>
+      <div id="emCall" class="em-call" hidden>
+        <a id="emHelper" class="big danger" href="#">Call helper</a>
+        <a class="big danger" href="tel:108">Call 108</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/voice.js"></script>
+  <script src="/js/camera.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

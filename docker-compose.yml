@@ -1,0 +1,21 @@
+# Start the app with one command:  docker compose up --build
+# Then open http://localhost:3000
+services:
+  dawai-bolo:
+    build: .
+    container_name: dawai-bolo
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - TZ=Asia/Kolkata
+      # Optional keys. The app starts and works without any of them.
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - BHASHINI_API_KEY=${BHASHINI_API_KEY:-}
+      - WHATSAPP_TOKEN=${WHATSAPP_TOKEN:-}
+    volumes:
+      - dawai-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  dawai-data:

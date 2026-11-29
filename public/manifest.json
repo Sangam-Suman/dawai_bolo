@@ -1,0 +1,10 @@
+{
+  "name": "Dawai Bolo",
+  "short_name": "Dawai Bolo",
+  "description": "Ask about your medicine in your own language.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#1f3a5f",
+  "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
