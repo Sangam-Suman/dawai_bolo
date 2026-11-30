@@ -48,6 +48,8 @@
       <section class="card">
         <h2>Add a medicine</h2>
         <form id="addForm" class="form-grid">
+          <label style="grid-column: 1 / -1">1. Take or upload a photo of the strip<input id="setupPhoto" type="file" accept="image/*" capture="environment"></label>
+          <img id="photoPreview" class="photo-preview" alt="Uploaded strip photo" hidden>
           <label>Person<select name="profileId" id="addProfile"></select></label>
           <label>Brand on strip<input name="brand" required placeholder="e.g. Amlocare 5"></label>
           <label>Generic name<input name="generic" required placeholder="e.g. Amlodipine 5 mg"></label>
@@ -59,9 +61,9 @@
           <label>Expiry<input name="expiry" type="date"></label>
           <label>Stock (doses)<input name="stock" type="number" value="30" min="0"></label>
           <label>Strip colour<input name="color" type="color" value="#8fb8e6"></label>
-          <label>Photo of strip (reads text)<input id="setupPhoto" type="file" accept="image/*"></label>
           <button class="big" style="grid-column: 1 / -1">Save medicine</button>
         </form>
+        <p id="ocrNote" class="muted"></p>
         <p class="muted">Handwritten prescriptions: always check each field by hand before saving.</p>
       </section>
     </div>

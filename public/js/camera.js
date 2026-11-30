@@ -3,7 +3,7 @@
 //   - the strip's colour, from the centre of the frame
 // The server only confirms a medicine when both point to the same strip.
 (function () {
-  const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+  const TESSERACT_URL = '/vendor/tesseract/tesseract.min.js'; // served by our own server, works offline
   let stream = null;
   let worker = null;
   let ocrState = 'idle'; // idle | loading | ready | failed
@@ -24,12 +24,18 @@
     try {
       ocrState = 'loading';
       if (!window.Tesseract) await loadScript(TESSERACT_URL);
-      worker = await window.Tesseract.createWorker('eng');
+      const base = window.location.origin;
+      worker = await window.Tesseract.createWorker('eng', 1, {
+        workerPath: `${base}/vendor/tesseract/worker.min.js`,
+        corePath: `${base}/vendor/tesseract-core`,
+        langPath: `${base}/vendor/tessdata`,
+        gzip: true
+      });
       ocrState = 'ready';
       return worker;
     } catch (e) {
       ocrState = 'failed';
-      console.warn('[camera] OCR unavailable offline; colour match and demo strips still work.', e);
+      console.warn('[camera] OCR could not start; colour match and demo strips still work.', e);
       return null;
     }
   }

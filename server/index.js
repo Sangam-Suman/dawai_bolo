@@ -212,6 +212,12 @@ ${pills}
 </svg>`;
 }
 
+// OCR engine and English data served locally, so reading strips works offline.
+const nm = (...p) => path.join(__dirname, '..', 'node_modules', ...p);
+app.use('/vendor/tesseract', express.static(nm('tesseract.js', 'dist'), { maxAge: '7d' }));
+app.use('/vendor/tesseract-core', express.static(nm('tesseract.js-core'), { maxAge: '7d' }));
+app.use('/vendor/tessdata', express.static(nm('@tesseract.js-data', 'eng', '4.0.0_best_int'), { maxAge: '7d' }));
+
 app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
 app.get('/helper', (req, res) => res.sendFile(path.join(__dirname, '..', 'public', 'helper.html')));
 

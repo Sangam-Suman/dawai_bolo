@@ -101,18 +101,27 @@
     const f = e.target.files[0];
     if (!f) return;
     const form = $('addForm');
+    const preview = $('photoPreview');
+    preview.src = URL.createObjectURL(f);
+    preview.hidden = false;
+    $('ocrNote').textContent = 'Reading the photo…';
     const canvas = await window.Camera.readImageFile(f);
     const rgb = window.Camera.colour(canvas);
     if (rgb) form.color.value = '#' + rgb.map((v) => v.toString(16).padStart(2, '0')).join('');
     const text = await window.Camera.ocr(canvas);
     if (text) {
-      const firstLine = text.split('\n').map((l) => l.trim()).find((l) => l.length > 3);
-      if (firstLine && !form.brand.value) form.brand.value = firstLine.slice(0, 40);
+      // Brand = the biggest-looking name line; generic = the line with a strength (mg/mcg).
+      const lines = text.split('\n').map((l) => l.trim()).filter((l) => /[a-z]{3}/i.test(l));
+      const strength = lines.find((l) => /\d\s*(mg|mcg|ml|iu)\b/i.test(l));
+      const brand = lines.find((l) => l !== strength && !/exp|mfg|batch|tablets? ip/i.test(l));
+      if (brand && !form.brand.value) form.brand.value = brand.replace(/[^\w\s-]/g, '').trim().slice(0, 40);
+      if (strength && !form.generic.value) form.generic.value = strength.replace(/tablets?\s*(ip)?/i, '').replace(/\s+/g, ' ').trim().slice(0, 60);
       const m = text.match(/exp[a-z.]*\s*[:.]?\s*(\d{1,2})\s*[/\-.]\s*(\d{2,4})/i);
       if (m) {
         const year = m[2].length === 2 ? `20${m[2]}` : m[2];
         form.expiry.value = `${year}-${String(m[1]).padStart(2, '0')}-28`;
       }
+      $('ocrNote').textContent = 'Read from the photo. Please check every field before saving.';
     }
   });
 
